@@ -1,0 +1,49 @@
+﻿<Window x:Class="OwnDemo2.Dialogs.AddEditProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OwnDemo2.Dialogs"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d"
+        Title="AddEditProduct" Height="650" Width="800">
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <TextBlock Text="" x:Name="DialogTitle" FontSize="24" FontWeight="Medium" Margin="0,0,0,10"/>
+                <StackPanel>
+                    <TextBlock Text="фото товара" Margin="0,0,0,10"/>
+                    <Image x:Name="ImagePhoto" Width="200" Height="200" Margin="0,0,0,10" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
+                        <Button x:Name="AddPhotoBtn" Width="120" Content="AddPhoto" Click="AddPhotoBtn_Click" />
+                        <Button x:Name="DeletePhotoBtn" Width="120" Content="DelPhoto" Click="DeletePhotoBtn_Click" Margin="10,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Text="артикул товара" Margin="0,0,0,10"/>
+                    <TextBox Name="ArticleText" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                    <TextBlock Text="Имя товара" Margin="0,0,0,10"/>
+                    <TextBox Name="NameText" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                    <TextBlock Text="Описание товара" Margin="0,0,0,10"/>
+                    <TextBox Name="DescText" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10" Height="50" TextWrapping="Wrap"/>
+                    <TextBlock Text="Цена товара" Margin="0,0,0,10"/>
+                    <TextBox Name="PriceText" Width="200" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                    <TextBlock Text="Цена товара" Margin="0,0,0,10"/>
+                    <ComboBox Margin="0,0,0,10" Width="200" x:Name="UnitCombo" DisplayMemberPath="name" HorizontalAlignment="Left"/>
+                    <TextBlock Text="производитель товара" Margin="0,0,0,10"/>
+                    <ComboBox Margin="0,0,0,10" Width="200" x:Name="ManufacterCombo" DisplayMemberPath="name" HorizontalAlignment="Left"/>
+                    <TextBlock Text="поставщик товара" Margin="0,0,0,10"/>
+                    <ComboBox Margin="0,0,0,10" Width="200" x:Name="SupplierCombo" DisplayMemberPath="name" HorizontalAlignment="Left"/>
+                    <TextBlock Text="категория товара" Margin="0,0,0,10"/>
+                    <ComboBox Margin="0,0,0,10" Width="200" x:Name="CategoryCombo" DisplayMemberPath="name" HorizontalAlignment="Left"/>
+                    <TextBlock Text="скидка товара" Margin="0,0,0,10"/>
+                    <TextBox Margin="0,0,0,10" Width="200" x:Name="DiscountText"  HorizontalAlignment="Left"/>
+                    <TextBlock Text="колво на складе товара" Margin="0,0,0,10"/>
+                    <TextBox Margin="0,0,0,10" Width="200" x:Name="InStockText" HorizontalAlignment="Left"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,10">
+                        <Button x:Name="AddProductBtn" Width="120" Content="AddPhoto" Click="AddProductBtn_Click" />
+                        <Button x:Name="CancelBtn" Width="120" Content="DelPhoto" Click="CancelBtn_Click" Margin="10,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
