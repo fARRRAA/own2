@@ -31,6 +31,7 @@ namespace OwnDemo2.Pages
         {
             InitializeComponent();
             LoadProducts();
+            LoadOrders();
         }
         private void LoadProducts()
         {
@@ -41,6 +42,19 @@ namespace OwnDemo2.Pages
                 allProducts=products;
                 filteredProducts = allProducts;
                 ProductsList.ItemsSource = products;
+            }
+            catch
+            {
+                MessageBox.Show("ошибка получения данных попробуйте позже", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+        }
+        private void LoadOrders()
+        {
+            try
+            {
+                var orders = ConnectionDb.db.Order.Include(x => x.User).Include(x=>x.PickUpPoint).Include(x=>x.OrderStatus).ToList();
+                OrdersList.ItemsSource = orders;    
             }
             catch
             {
@@ -158,6 +172,57 @@ namespace OwnDemo2.Pages
             if (allProducts != null)
             {
                 ApplyFilters();
+            }
+        }
+
+        private void AddOrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var addWindow = new AddEditOrder();
+            if (addWindow.ShowDialog() == true)
+            {
+                LoadOrders();
+            }
+        }
+
+
+        private void DeleteOrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is Order order)
+            {
+                try
+                {
+                   
+                    var res = MessageBox.Show("Точно хотите удалить?", "Вопрос", MessageBoxButton.YesNo, MessageBoxImage.Question);
+                    if (res == MessageBoxResult.Yes)
+                    {
+                        var orderToDelete = ConnectionDb.db.Order.Find(order.id);
+                        if (orderToDelete != null)
+                        {
+                            ConnectionDb.db.Order.Remove(orderToDelete);
+                            ConnectionDb.db.SaveChanges();
+                            MessageBox.Show("Удалено успешно", "Успешно", MessageBoxButton.OK, MessageBoxImage.Information);
+                            LoadOrders();
+                        }
+                    }
+
+                }
+                catch
+                {
+                    MessageBox.Show("ошибка получения данных попробуйте позже", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+
+                }
+            }
+        }
+
+        private void Border_MouseLeftButtonDown_1(object sender, MouseButtonEventArgs e)
+        {
+            if(sender is Border border && border.Tag is Order order)
+            {
+                var editWindow = new AddEditOrder(order);
+                if (editWindow.ShowDialog() == true)
+                {
+                    LoadOrders();
+                }
             }
         }
     }

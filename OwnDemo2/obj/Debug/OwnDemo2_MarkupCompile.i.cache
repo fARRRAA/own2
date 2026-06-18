@@ -10,11 +10,11 @@ none
 false
 DEBUG;TRACE
 C:\Users\Farra\Desktop\demo\OwnDemo2\OwnDemo2\App.xaml
-4686857256
+8674191065
 162044571246
-28-900842359
+321661407836
 18-1473718564
-Dialogs\AddEditProduct.xaml;Dialogs\LoginWindow.xaml;MainWindow.xaml;Pages\AdminPage.xaml;
+Dialogs\AddEditOrder.xaml;Dialogs\AddEditProduct.xaml;Dialogs\LoginWindow.xaml;MainWindow.xaml;Pages\AdminPage.xaml;Pages\ClientPage.xaml;Pages\GuestPage.xaml;Pages\ManagerPage.xaml;
 
 True
 

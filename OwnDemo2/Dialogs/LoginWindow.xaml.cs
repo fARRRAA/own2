@@ -45,12 +45,33 @@ namespace OwnDemo2.Dialogs
             {
                 mw.MainFrame.NavigationService.Navigate(new AdminPage());
             }
+            if (check.roleId == 2)
+            {
+                mw.MainFrame.NavigationService.Navigate(new ManagerPage());
+            }
+            if (check.roleId == 3)
+            {
+                mw.MainFrame.NavigationService.Navigate(new ClientPage());
+            }
+            if (check.roleId == 4)
+            {
+                mw.MainFrame.NavigationService.Navigate(new GuestPage());
+                CurrentUser.user = new User() { fullName = "Гость", login = "Гость", roleId = 4 };
+            }
             mw.Show();
             Close();
         }
 
         private void GuestBtn_Click(object sender, RoutedEventArgs e)
         {
+            CurrentUser.user = new User() { fullName = "Гость", login = "Гость", roleId = 4 };
+
+            var mw = new MainWindow();
+
+            mw.MainFrame.NavigationService.Navigate(new GuestPage());
+
+            mw.Show();
+            Close();
 
         }
     }

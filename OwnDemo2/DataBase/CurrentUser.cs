@@ -34,4 +34,8 @@ namespace OwnDemo2.DataBase
             }
         }
     }
+    public partial class PickUpPoint
+    {
+        public string FullAddress => $"{Street.City.name}, {Street.name}, {houseNumber}";
+    }
 }
